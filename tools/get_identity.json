@@ -122,7 +122,7 @@
           "path": "facility_id"
         }
       ],
-      "mock_result": "{\n  \"success\": true,\n  \"found\": false,\n  \"facility_id\": \"00000000-0000-0000-0000-000000000002\",\n  \"phone_number\": \"1111111111\",\n  \"identity\": {\n    \"id\": null,\n    \"external_id\": null,\n    \"user_role\": \"Owner\",\n    \"known_data\": {},\n    \"missing_data\": {\n      \"required_fields\": [\"first_name\", \"floor\", \"apartment\", \"tower\"],\n      \"optional_fields\": [\"last_name\", \"email\", \"preferred_name\"]\n    }\n  }"
+      "mock_result": "{\n  \"success\": true,\n  \"found\": false,\n  \"facility_id\": \"00000000-0000-0000-0000-000000000002\",\n  \"phone_number\": \"1111111111\",\n  \"identity\": {\n    \"id\": null,\n    \"external_id\": null,\n    \"user_role\": \"Owner\",\n    \"known_data\": {},\n    \"missing_data\": {\n      \"required_fields\": [\"first_name\", \"floor\", \"apartment\", \"tower\"],\n      \"optional_fields\": [\"last_name\", \"email\", \"preferred_name\"]\n    }\n  }\n}"
     }
   ]
 }

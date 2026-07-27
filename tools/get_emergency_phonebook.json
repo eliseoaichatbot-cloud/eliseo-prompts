@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "get_emergency_phonebook",
-  "description": "Returns the global list of emergency service contacts (fire, police, medical, etc.). Use for any emergency-related request, regardless of facility. No parameters needed.",
+  "description": "Returns the global list of emergency service contacts (fire, police, medical, etc.). Use for any emergency-related request, regardless of facility. Optionally include filters to narrow results by service.",
   "disable_interruptions": true,
   "interruption_mode": "disable_during_tool_and_turn",
   "force_pre_tool_speech": false,

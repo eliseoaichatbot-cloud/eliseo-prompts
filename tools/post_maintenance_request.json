@@ -18,7 +18,7 @@
     "request_body_schema": {
       "id": "body",
       "type": "object",
-      "description": "facility is populated automatically (dynamic variable) — do not extract it. status is always \"new\" — do not extract it. type should be inferred by categorizing the resident's described problem into a maintenance category (plumbing, electrical, appliance, HVAC, etc.) based on what they said is broken or malfunctioning. routed should reflect the destination/team indicated by the prior get_maintenance_triage result for this issue type — use that value, don't guess a new one. description should be a single coherent summary combining the resident's original complaint plus every triage answer collected during the conversation (location of issue, symptoms, duration, severity, etc.) — synthesize, don't just concatenate raw quotes.",
+      "description": "facility_id is populated automatically (dynamic variable) — do not extract it. status is always \"new\" — do not extract it. type should be inferred by categorizing the resident's described problem into a maintenance category (plumbing, electrical, appliance, HVAC, etc.) based on what they said is broken or malfunctioning. routed should reflect the destination/team indicated by the prior get_maintenance_triage result for this issue type — use that value, don't guess a new one. description should be a single coherent summary combining the resident's original complaint plus every triage answer collected during the conversation (location of issue, symptoms, duration, severity, etc.) — synthesize, don't just concatenate raw quotes.",
       "properties": [
         {
           "id": "facility_id",
