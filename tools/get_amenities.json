@@ -1,0 +1,104 @@
+{
+  "type": "webhook",
+  "name": "get_amenities",
+  "description": "Returns building amenities (pools, gyms, common rooms, etc.) for a facility, optionally filtered by attributes like type or name. Use when a resident asks about amenities, availability, or booking windows.",
+  "disable_interruptions": true,
+  "interruption_mode": "disable_during_tool_and_turn",
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": "typing",
+  "tool_call_sound_behavior": "always",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://{{system__env_tool_api_url}}/get_amenities",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "facility_id is populated automatically (dynamic variable) — do not extract it. filter should only be set if the resident names a specific amenity or amenity type (e.g. \"the pool,\" \"the gym,\" \"the rooftop deck\"); extract that as a key=value pair such as name=pool or type=gym. If the resident asks a general question like \"what amenities are there,\" leave filter empty to return the full list.",
+      "properties": [
+        {
+          "id": "facility_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "",
+          "dynamic_variable": "facility_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "filter",
+          "type": "array",
+          "description": "List of key/value pairs to filter amenities (e.g. amenity type or name). Pass empty list for all amenities.",
+          "items": {
+            "id": "filter_item",
+            "type": "object",
+            "description": "Combination of filter {key, value} where key is the property to filter on ",
+            "properties": [
+              {
+                "id": "key",
+                "type": "string",
+                "value_type": "llm_prompt",
+                "description": "Field name to filter on.",
+                "dynamic_variable": "",
+                "constant_value": "",
+                "enum": [
+                  "amenity_type",
+                  "name",
+                  "capacity",
+                  "info",
+                  "is_reservation_required"
+                ],
+                "is_system_provided": false,
+                "required": true
+              },
+              {
+                "id": "value",
+                "type": "string",
+                "value_type": "llm_prompt",
+                "description": "Value to match for that field.",
+                "dynamic_variable": "",
+                "constant_value": "",
+                "enum": null,
+                "is_system_provided": false,
+                "required": true
+              }
+            ],
+            "required": false,
+            "value_type": "llm_prompt"
+          },
+          "required": true,
+          "dynamic_variable": "",
+          "value_type": "llm_prompt"
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [
+      {
+        "type": "secret",
+        "name": "X-API-Key",
+        "secret_id": "jI7hrFhz8JDhUfaQsArs"
+      }
+    ],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "facility_id": {
+        "type": "string_literal",
+        "value": "00000000-0000-0000-0000-000000000002"
+      }
+    }
+  },
+  "response_mocks": []
+}

@@ -1,0 +1,103 @@
+{
+  "type": "webhook",
+  "name": "post_maintenance_request",
+  "description": "Use this to log a resident's maintenance request for staff follow-up or contractor immediate action. Call only after triage is complete and all required details have been collected.",
+  "disable_interruptions": true,
+  "interruption_mode": "disable_during_tool_and_turn",
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": "typing",
+  "tool_call_sound_behavior": "always",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://{{system__env_tool_api_url}}/route_maintenance_request",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "facility is populated automatically (dynamic variable) — do not extract it. status is always \"new\" — do not extract it. type should be inferred by categorizing the resident's described problem into a maintenance category (plumbing, electrical, appliance, HVAC, etc.) based on what they said is broken or malfunctioning. routed should reflect the destination/team indicated by the prior get_maintenance_triage result for this issue type — use that value, don't guess a new one. description should be a single coherent summary combining the resident's original complaint plus every triage answer collected during the conversation (location of issue, symptoms, duration, severity, etc.) — synthesize, don't just concatenate raw quotes.",
+      "properties": [
+        {
+          "id": "facility_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "",
+          "dynamic_variable": "facility_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "type",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Maintenance category (e.g. plumbing, electrical, appliance).",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "status",
+          "type": "string",
+          "value_type": "constant",
+          "description": "",
+          "dynamic_variable": "",
+          "constant_value": "New",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "routed",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Who or where the request was routed to, based on triage results.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "description",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Resident's description of the issue, including any triage details collected.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [
+      {
+        "type": "secret",
+        "name": "X-API-Key",
+        "secret_id": "jI7hrFhz8JDhUfaQsArs"
+      }
+    ],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "facility_id": {
+        "type": "string_literal",
+        "value": "00000000-0000-0000-0000-000000000002"
+      }
+    }
+  },
+  "response_mocks": []
+}
