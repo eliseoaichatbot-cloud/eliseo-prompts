@@ -1,0 +1,104 @@
+{
+  "type": "webhook",
+  "name": "get_contact_phonebook",
+  "description": "Returns staff/contact phonebook entries for a facility, optionally filtered (e.g. by expertise). Use to find who to route a resident to or provide contact info for facility staff.",
+  "disable_interruptions": true,
+  "interruption_mode": "disable_during_tool_and_turn",
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": "typing",
+  "tool_call_sound_behavior": "always",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://{{system__env_tool_api_url}}/get_contact_phonebook",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "facility_id is populated automatically (dynamic variable) — do not extract it. filter should only be set if the resident's request implies a specific role or specialty (e.g. \"I need an electrician,\" \"who handles noise complaints\") — extract that as a key=value pair such as expertise=electrical. If the resident asks for a general contact list or doesn't specify a role, leave filter empty.",
+      "properties": [
+        {
+          "id": "facility_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "",
+          "dynamic_variable": "facility_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "filter",
+          "type": "array",
+          "description": "filter for the facility phonebook contacts so response only contains contacts relevant to the conversation",
+          "items": {
+            "id": "filter_item",
+            "type": "object",
+            "description": "List of key/value pairs to filter contacts (e.g. by expertise). Pass empty list for all contacts.",
+            "properties": [
+              {
+                "id": "key",
+                "type": "string",
+                "value_type": "llm_prompt",
+                "description": "Field name to filter on.",
+                "dynamic_variable": "",
+                "constant_value": "",
+                "enum": [
+                  "first_name",
+                  "last_name",
+                  "phone_number",
+                  "expertise",
+                  "night_shift"
+                ],
+                "is_system_provided": false,
+                "required": true
+              },
+              {
+                "id": "value",
+                "type": "string",
+                "value_type": "llm_prompt",
+                "description": "Value to match for that field.",
+                "dynamic_variable": "",
+                "constant_value": "",
+                "enum": null,
+                "is_system_provided": false,
+                "required": true
+              }
+            ],
+            "required": false,
+            "value_type": "llm_prompt"
+          },
+          "required": true,
+          "dynamic_variable": "",
+          "value_type": "llm_prompt"
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [
+      {
+        "type": "secret",
+        "name": "X-API-Key",
+        "secret_id": "jI7hrFhz8JDhUfaQsArs"
+      }
+    ],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "facility_id": {
+        "type": "string_literal",
+        "value": "FAC-001"
+      }
+    }
+  },
+  "response_mocks": []
+}

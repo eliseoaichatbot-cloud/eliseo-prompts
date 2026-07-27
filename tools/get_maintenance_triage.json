@@ -1,0 +1,54 @@
+{
+  "type": "webhook",
+  "name": "get_maintenance_triage",
+  "description": "Returns list of data points to collect for a given maintenance issue type, with the exact prompt to ask the resident for each. Call before filing a request to know what information is still needed.",
+  "disable_interruptions": true,
+  "interruption_mode": "disable_during_tool_and_turn",
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": "typing",
+  "tool_call_sound_behavior": "always",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://{{system__env_tool_api_url}}/get_maintenance_triage",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "type should be inferred from the resident's initial description of the problem, mapped to a maintenance category (plumbing, electrical, appliance, etc.) — call this before asking any triage questions, as soon as the general issue type is clear from what the resident said.",
+      "properties": [
+        {
+          "id": "type",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Maintenance category to get triage data points for (e.g. plumbing, electrical).",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [
+      {
+        "type": "secret",
+        "name": "X-API-Key",
+        "secret_id": "jI7hrFhz8JDhUfaQsArs"
+      }
+    ],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

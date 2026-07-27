@@ -1,0 +1,88 @@
+{
+  "type": "webhook",
+  "name": "get_emergency_phonebook",
+  "description": "Returns the global list of emergency service contacts (fire, police, medical, etc.). Use for any emergency-related request, regardless of facility. Optionally include filters to narrow results by service.",
+  "disable_interruptions": true,
+  "interruption_mode": "disable_during_tool_and_turn",
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": "typing",
+  "tool_call_sound_behavior": "always",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://{{system__env_tool_api_url}}/get_emergency_phonebook",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "Facility to search, plus optional key/value filters to narrow results by emergency service.",
+      "properties": [
+        {
+          "id": "filter",
+          "type": "array",
+          "description": "List of key/value pairs to filter emergency numbers. Pass empty list for all contacts.",
+          "items": {
+            "id": "filter_item",
+            "type": "object",
+            "description": "Combination of filter {key, value} where key is the property to filter on ",
+            "properties": [
+              {
+                "id": "key",
+                "type": "string",
+                "value_type": "llm_prompt",
+                "description": "Field name to filter on.",
+                "dynamic_variable": "",
+                "constant_value": "",
+                "enum": [
+                  "amenity_type",
+                  "name",
+                  "capacity",
+                  "info",
+                  "is_reservation_required"
+                ],
+                "is_system_provided": false,
+                "required": true
+              },
+              {
+                "id": "value",
+                "type": "string",
+                "value_type": "llm_prompt",
+                "description": "Value to match for that field.",
+                "dynamic_variable": "",
+                "constant_value": "",
+                "enum": null,
+                "is_system_provided": false,
+                "required": true
+              }
+            ],
+            "required": false,
+            "value_type": "llm_prompt"
+          },
+          "required": true,
+          "dynamic_variable": "",
+          "value_type": "llm_prompt"
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [
+      {
+        "type": "secret",
+        "name": "X-API-Key",
+        "secret_id": "jI7hrFhz8JDhUfaQsArs"
+      }
+    ],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

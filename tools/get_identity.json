@@ -1,0 +1,128 @@
+{
+  "type": "webhook",
+  "name": "get_identity",
+  "description": "Resolves the caller's identity for the current facility using their phone number and/or an external ID. Call this to check whether the caller is a known person.\nApart from known user data, the response will contain missing_data, required and optional, that the agent needs to collect from the user.",
+  "disable_interruptions": true,
+  "interruption_mode": "disable_during_tool_and_turn",
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": "typing",
+  "tool_call_sound_behavior": "always",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://{{system__env_tool_api_url}}/get_identity",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "facility_id and phone_number and/or person_external_id are populated automatically from call metadata (dynamic variables) — do not attempt to extract either from the transcript.",
+      "properties": [
+        {
+          "id": "phone_number",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "",
+          "dynamic_variable": "phone_number",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        },
+        {
+          "id": "facility_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "",
+          "dynamic_variable": "facility_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "person_external_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "",
+          "dynamic_variable": "person_external_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [
+      {
+        "type": "secret",
+        "name": "X-API-Key",
+        "secret_id": "jI7hrFhz8JDhUfaQsArs"
+      }
+    ],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "phone_number": {
+        "type": "string_literal",
+        "value": "2915011333"
+      },
+      "facility_id": {
+        "type": "string_literal",
+        "value": "00000000-0000-0000-0000-000000000002"
+      },
+      "person_external_id": {
+        "type": "string_literal",
+        "value": "PER-001"
+      }
+    }
+  },
+  "response_mocks": [
+    {
+      "parameter_conditions": [
+        {
+          "eval": {
+            "type": "exact",
+            "expected_value": "2915011333"
+          },
+          "path": "phone_number"
+        },
+        {
+          "eval": {
+            "type": "exact",
+            "expected_value": "00000000-0000-0000-0000-000000000002"
+          },
+          "path": "facility_id"
+        }
+      ],
+      "mock_result": "{\n  \"success\": true,\n  \"found\": true,\n  \"facility_id\": \"00000000-0000-0000-0000-000000000002\",\n  \"phone_number\": \"2915011333\",\n  \"identity\": {\n    \"id\": null,\n    \"external_id\": null,\n    \"user_role\": \"Owner\",\n    \"known_data\": {\n      \"first_name\": \"Elena\",\n      \"floor\": 3,\n      \"apartment\": \"B\"\n    },\n    \"missing_data\": {\n      \"required_fields\": [\n        \"tower\"\n      ],\n      \"optional_fields\": [\n        \"last_name\",\n        \"email\",\n        \"preferred_name\"\n      ]\n    }\n  }\n}"
+    },
+    {
+      "parameter_conditions": [
+        {
+          "eval": {
+            "type": "exact",
+            "expected_value": "1111111111"
+          },
+          "path": "phone_number"
+        },
+        {
+          "eval": {
+            "type": "exact",
+            "expected_value": "00000000-0000-0000-0000-000000000002"
+          },
+          "path": "facility_id"
+        }
+      ],
+      "mock_result": "{\n  \"success\": true,\n  \"found\": false,\n  \"facility_id\": \"00000000-0000-0000-0000-000000000002\",\n  \"phone_number\": \"1111111111\",\n  \"identity\": {\n    \"id\": null,\n    \"external_id\": null,\n    \"user_role\": \"Owner\",\n    \"known_data\": {},\n    \"missing_data\": {\n      \"required_fields\": [\"first_name\", \"floor\", \"apartment\", \"tower\"],\n      \"optional_fields\": [\"last_name\", \"email\", \"preferred_name\"]\n    }\n  }\n}"
+    }
+  ]
+}
